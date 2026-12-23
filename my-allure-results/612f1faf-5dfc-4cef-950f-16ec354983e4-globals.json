@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"BeforeEach Hooks failed: TypeError: Tenantmanagementpage is not a constructor","trace":"TypeError: Tenantmanagementpage is not a constructor\n    at Object.<anonymous> (C:\\QA-Web-Automation-Playwright-Hybrid-Framework-HRMSuperAdmin\\steps\\Tenantmanagement.spec.js:17:26)","status":"broken","timestamp":1798006757681}]}

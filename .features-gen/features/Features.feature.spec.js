@@ -1,0 +1,50 @@
+// Generated from: features\Features.feature
+import { test } from "playwright-bdd";
+
+test.describe('HRMS super Admin panel', () => {
+
+  test.describe('HRMS super Admin login functionality', () => {
+
+    test('Example #1', async ({ Given, When, Then, And, page }) => { 
+      await Given('User is on  super admin login page', null, { page }); 
+      await When('User enters super admin Email id "super@hrms.com"'); 
+      await When('user enters super admin password "SuperAdmin@123!"'); 
+      await And('user clicks Remember session'); 
+      await Then('user validates the login functionality "failure"', null, { page }); 
+    });
+
+    test('Example #2', async ({ Given, When, Then, And, page }) => { 
+      await Given('User is on  super admin login page', null, { page }); 
+      await When('User enters super admin Email id "superadmin@hrms.com"'); 
+      await When('user enters super admin password "super@123"'); 
+      await And('user clicks Remember session'); 
+      await Then('user validates the login functionality "failure"', null, { page }); 
+    });
+
+    test('Example #3', async ({ Given, When, Then, And, page }) => { 
+      await Given('User is on  super admin login page', null, { page }); 
+      await When('User enters super admin Email id "superadmin@hrms.com"'); 
+      await When('user enters super admin password "SuperAdmin@123!"'); 
+      await And('user clicks Remember session'); 
+      await Then('user validates the login functionality "Success"', null, { page }); 
+    });
+
+  });
+
+});
+
+// == technical section ==
+
+test.beforeEach('BeforeEach Hooks', ({ $runScenarioHooks, page }) => $runScenarioHooks('before', { page }));
+
+test.use({
+  $test: [({}, use) => use(test), { scope: 'test', box: true }],
+  $uri: [({}, use) => use('features\\Features.feature'), { scope: 'test', box: true }],
+  $bddFileData: [({}, use) => use(bddFileData), { scope: "test", box: true }],
+});
+
+const bddFileData = [ // bdd-data-start
+  {"pwTestLine":8,"pickleLine":14,"tags":[],"steps":[{"pwStepLine":9,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given User is on  super admin login page","stepMatchArguments":[]},{"pwStepLine":10,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When User enters super admin Email id \"super@hrms.com\"","stepMatchArguments":[{"group":{"start":33,"value":"\"super@hrms.com\"","children":[{"start":34,"value":"super@hrms.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":11,"gherkinStepLine":6,"keywordType":"Action","textWithKeyword":"When user enters super admin password \"SuperAdmin@123!\"","stepMatchArguments":[{"group":{"start":33,"value":"\"SuperAdmin@123!\"","children":[{"start":34,"value":"SuperAdmin@123!","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":12,"gherkinStepLine":7,"keywordType":"Action","textWithKeyword":"And user clicks Remember session","stepMatchArguments":[]},{"pwStepLine":13,"gherkinStepLine":8,"keywordType":"Outcome","textWithKeyword":"Then user validates the login functionality \"failure\"","stepMatchArguments":[{"group":{"start":39,"value":"\"failure\"","children":[{"start":40,"value":"failure","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":16,"pickleLine":15,"tags":[],"steps":[{"pwStepLine":17,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given User is on  super admin login page","stepMatchArguments":[]},{"pwStepLine":18,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When User enters super admin Email id \"superadmin@hrms.com\"","stepMatchArguments":[{"group":{"start":33,"value":"\"superadmin@hrms.com\"","children":[{"start":34,"value":"superadmin@hrms.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":19,"gherkinStepLine":6,"keywordType":"Action","textWithKeyword":"When user enters super admin password \"super@123\"","stepMatchArguments":[{"group":{"start":33,"value":"\"super@123\"","children":[{"start":34,"value":"super@123","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":20,"gherkinStepLine":7,"keywordType":"Action","textWithKeyword":"And user clicks Remember session","stepMatchArguments":[]},{"pwStepLine":21,"gherkinStepLine":8,"keywordType":"Outcome","textWithKeyword":"Then user validates the login functionality \"failure\"","stepMatchArguments":[{"group":{"start":39,"value":"\"failure\"","children":[{"start":40,"value":"failure","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":24,"pickleLine":16,"tags":[],"steps":[{"pwStepLine":25,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given User is on  super admin login page","stepMatchArguments":[]},{"pwStepLine":26,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When User enters super admin Email id \"superadmin@hrms.com\"","stepMatchArguments":[{"group":{"start":33,"value":"\"superadmin@hrms.com\"","children":[{"start":34,"value":"superadmin@hrms.com","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":27,"gherkinStepLine":6,"keywordType":"Action","textWithKeyword":"When user enters super admin password \"SuperAdmin@123!\"","stepMatchArguments":[{"group":{"start":33,"value":"\"SuperAdmin@123!\"","children":[{"start":34,"value":"SuperAdmin@123!","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":28,"gherkinStepLine":7,"keywordType":"Action","textWithKeyword":"And user clicks Remember session","stepMatchArguments":[]},{"pwStepLine":29,"gherkinStepLine":8,"keywordType":"Outcome","textWithKeyword":"Then user validates the login functionality \"Success\"","stepMatchArguments":[{"group":{"start":39,"value":"\"Success\"","children":[{"start":40,"value":"Success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+]; // bdd-data-end

@@ -1,0 +1,4 @@
+Total Tenants... 0 Active•0 TrialMonthly Revenue (MRR)$...Est. Annual: $0Allocated Licenses...Across 0 active organizationsDatabase Strategy...0 Dedicated• Supabase PostgreSQL 17
+ Tenant Growth & Onboarding Trend
+Microservices & Infrastructure TelemetryHEALTHY Postgres (Supabase SSL) Kafka Broker :9092 Redis Cache :6379API GatewayPort 300013msEmployeePort 300124msAttendancePort 300215msAuthPort 300320msLeavePort 300419msPayrollPort 300513msRecruitmentPort 300619msNotificationPort 300822msShiftPort 300924msTenantPort 301023msTicketPort 301118msExitPort 301223msAssetPort 301317ms
+API GatewayPort 300013msEmployeePort 300124msAttendancePort 300215msAuthPort 300320msLeavePort 300419msPayrollPort 300513msRecruitmentPort 300619msNotificationPort 300822msShiftPort 300924msTenantPort 301023msTicketPort 301118msExitPort 301223msAssetPort 301317ms

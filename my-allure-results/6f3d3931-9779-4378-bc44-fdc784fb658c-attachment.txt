@@ -1,0 +1,7 @@
+Tenant management page heading is:Tenant & Organization Management
+Searched tenant value is:Test Tenant
+Tenant management table columns are:
+Selected All status value is:All StatusesActiveSuspended / Inactive
+Tenant management table columns are:
+Selected DB status value is:All DB StrategiesShared DatabaseDedicated Database
+Tenant management table columns are:

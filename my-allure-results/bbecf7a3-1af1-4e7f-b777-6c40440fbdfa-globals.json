@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"BeforeEach Hooks failed: ReferenceError: LoginPage is not defined","trace":"ReferenceError: LoginPage is not defined\n    at Object.<anonymous> (C:\\QA-Web-Automation-Playwright-Hybrid-Framework-HRMSuperAdmin\\steps\\Tenantmanagement.spec.js:20:3)","status":"broken","timestamp":1798007076208}]}

@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"BeforeEach Hooks failed: ReferenceError: Tenantmanagementpage is not defined","trace":"ReferenceError: Tenantmanagementpage is not defined\n    at Object.<anonymous> (C:\\QA-Web-Automation-Playwright-Hybrid-Framework-HRMSuperAdmin\\steps\\Tenantmanagement.spec.js:10:2)","status":"broken","timestamp":1798007309750}]}

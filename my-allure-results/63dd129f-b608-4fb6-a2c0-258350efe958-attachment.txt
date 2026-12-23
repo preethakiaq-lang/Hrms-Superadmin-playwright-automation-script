@@ -1,0 +1,2 @@
+Tenant management page heading is:Tenant & Organization Management
+Database StrategyShared DatabaseDatabase NamepostgresSubscription PlanProfessionalAllocated Licenses10 seatsCompany Emailtest@example.comPhone Number1234567890

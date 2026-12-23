@@ -1,0 +1,3 @@
+Tenant management page heading is:Tenant & Organization Management
+Tenant management page heading is:Add New Tenant
+Success message displayed:4. Multi-Tenant Database Strategy & Subscription
