@@ -28,7 +28,7 @@ Background:
     Examples:
       | platformname | platformurl | supportemail | timezone | dateformat | language | status |
       |              | invalid-url | invalid-email | UTC | YYYY-MM-DD | English | failure |
-      | Enterprise HRMS Platform | https://hrms.hrmstech.com | support@hrmstech.com | UTC | YYYY-MM-DD | English | success |
+      | Enterprise HRMS Platform | https://hrms.hrmstech.com | support@hrmstech.com | UTC | 2026-12-24| English | success |
 
 
  
