@@ -1,0 +1,4 @@
+Subscription Page Content:  Subscription & Plan Management
+PLAN002PLAN002This is an updated test plan description$100.00/ USD monthFeatures & LimitsDefault standard accessVersion 1ActiveENTERPRISEEnterprise TierUncapped enterprise edition with ATS Recruitment, Grievances, Exits, API & SSO$299.00/ USD monthFeatures & LimitsDEPARTMENT MANAGEMENT1ATTENDANCE TRACKING1TIMESHEET MANAGEMENT1SHIFT MANAGEMENT1LEAVE MANAGEMENT1PAYROLL MANAGEMENT1+ 17 additional featuresVersion 1Active
+PLAN002PLAN002This is an updated test plan description$100.00/ USD monthFeatures & LimitsDefault standard accessVersion 1ActiveENTERPRISEEnterprise TierUncapped enterprise edition with ATS Recruitment, Grievances, Exits, API & SSO$299.00/ USD monthFeatures & LimitsDEPARTMENT MANAGEMENT1ATTENDANCE TRACKING1TIMESHEET MANAGEMENT1SHIFT MANAGEMENT1LEAVE MANAGEMENT1PAYROLL MANAGEMENT1+ 17 additional featuresVersion 1Active
+Subscription Creation Page Content: Create Subscription Plan

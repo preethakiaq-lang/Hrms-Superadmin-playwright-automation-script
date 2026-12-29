@@ -40,12 +40,18 @@ When('user clicks Remember session', async ({}) => {
   Then('user validates the login functionality {string}', async ({page}, status) => {
  await loginPage.clickSignInbutton()
     switch (status.trim().toLowerCase()) {
+      case 'emptyfailure':
+        const validationmessage = await loginPage.emailIdInput.evaluate((el) => el.validationMessage);
+                console.log("Validation Message:", validationmessage);
+                expect(validationmessage).toBe("Please fill out this field.");
+        break;
       case 'failure':
         await expect(loginPage.errormessage).toBeVisible()
         const errormessage = await loginPage.errormessage.textContent()
         console.log('Error message displayed:' + errormessage)
 
         break;
+  
       case 'success':
         await expect(loginPage.page).toHaveURL(/dashboard/)
         await expect(loginPage.page).toHaveTitle('hrms-super-admin')
@@ -56,7 +62,8 @@ When('user clicks Remember session', async ({}) => {
 
     
 });
-  
+
+
 
 
 

@@ -160,7 +160,7 @@ When('user  checks mailid field is  disabled', async ({}) => {
  await tenantmanagementpage.enterOfficialmail("test@example.com")
  await tenantmanagementpage.enterOfficialphone("1234567890")
  await tenantmanagementpage.clickNextstepbutton()
- //await expect(tenantmanagementpage.tenantmail).toBeDisabled()
+
 });
 
 Then('user enters the adminpassword {string}', async ({}, adminpassword) => {
@@ -191,7 +191,7 @@ When('user selects the database type in subscription plan', async ({}) => {
  await tenantmanagementpage.clickNextstepbutton()
 await tenantmanagementpage.entertenantpassword("Admin@123")
 await tenantmanagementpage.clickNextstepbutton()
- //await tenantmanagementpage.clickDatabasestrategy()
+ 
 });
 
 Then('user selects the subscriptiondb  in subscription plan', async ({}) => {

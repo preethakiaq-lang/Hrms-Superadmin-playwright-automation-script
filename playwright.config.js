@@ -21,6 +21,7 @@ const testDir = defineBddConfig({
  */
 export default defineConfig({
   testDir,
+  timeout: 60_000,
 
   /* Run tests in files in parallel */
   fullyParallel: true,

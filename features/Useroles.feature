@@ -19,7 +19,7 @@ Scenario Outline: Verify roles management page contentent
     |EmailAddress|initialpassword|phonenumber|roles|status|
     |            |                |           |     | failure     |
     |            |                | adcfbgg           |     |    failure   |
-    | company@gmail.com| 123456789 | 8610966452 | User |  success |
+    | company1@gmail.com| 123456789 | 8610966452 | User |  success |
 
 
     Scenario Outline: Verify role management and permission directories

@@ -9,8 +9,7 @@ Feature:HRMS super Admin panel
 
         Examples:
         |Emailid            |Password|status|
-       # |                   |SuperAdmin@123!|failure| 
-       # |superadmin@hrms.com|               |  failure |  
+        |                   |SuperAdmin@123!|Emptyfailure|  
         |super@hrms.com     |SuperAdmin@123!   |failure|
         |superadmin@hrms.com|   super@123  |failure| 
         |superadmin@hrms.com |SuperAdmin@123!|Success|        

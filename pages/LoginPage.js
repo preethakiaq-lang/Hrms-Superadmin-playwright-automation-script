@@ -23,6 +23,11 @@ export class LoginPage{
        await this.passwordInput.fill(Password) 
     }
 
+    async showPassword(){
+        await this.passwordToggleButton.click()
+        await expect(this.passwordInput).toHaveAttribute("type", "text")
+    }
+
     async remembersessioncheck(){
         await this.remembersession.check()
 

@@ -1,0 +1,2 @@
+Support Ticket Creation Success Message: Support ticket logged successfully
+Total Support Tickets Count: 1

@@ -1,0 +1,122 @@
+// Generated from: features\Suppotandfeedback.feature
+import { test } from "playwright-bdd";
+
+test.describe('HRMS super Admin panel supportanadfeedback', () => {
+
+  test.beforeEach('Background', async ({ Given, When, page }, testInfo) => { if (testInfo.error) return;
+    await Given('user login superadmin page successfully', null, { page }); 
+    await When('user navigates to supportandfeedback page'); 
+  });
+  
+  test('Verify support and feedback page content', async ({ When, Then }) => { 
+    await Then('user validates the support and feedback page content'); 
+    await When('user validates the summary cards details in support and feedback page menu'); 
+    await When('user clicks log support button'); 
+    await Then('user validates the log support page content'); 
+  });
+
+  test.describe('Creating new support ticket', () => {
+
+    test('Example #1', async ({ When, Then, And }) => { 
+      await When('user clicks the Log Support Ticket button'); 
+      await Then('user enters the organization name ""'); 
+      await When('user enters the subject ""'); 
+      await And('user selects the category "General Support"'); 
+      await And('user selects the priority "Medium"'); 
+      await And('user validates the support ticket creation message "failure"'); 
+    });
+
+    test('Example #2', async ({ When, Then, And }) => { 
+      await When('user clicks the Log Support Ticket button'); 
+      await Then('user enters the organization name "Test Organization"'); 
+      await When('user enters the subject "Database connection issue"'); 
+      await And('user selects the category "General Support"'); 
+      await And('user selects the priority "Medium"'); 
+      await And('user validates the support ticket creation message "success"'); 
+    });
+
+  });
+
+  test('Verify created support ticket reflected in the list', async ({ When, Then, And }) => { 
+    await When('user clicks the Log Support Ticket button'); 
+    await Then('user enters the organization name "Test Organization"'); 
+    await When('user enters the subject "Database connection issue"'); 
+    await And('user selects the category "General Support"'); 
+    await And('user selects the priority "Medium"'); 
+    await And('user validates the support ticket creation message "success"'); 
+    await Then('user validates created support ticket reflected in the list'); 
+  });
+
+  test.describe('verify search support ticket', () => {
+
+    test('Example #1', async ({ When, Then, And }) => { 
+      await When('user clicks the Log Support Ticket button'); 
+      await Then('user enters the organization name "Test Organisation"'); 
+      await When('user enters the subject "Database connection issue"'); 
+      await And('user selects the category "General Support"'); 
+      await And('user selects the priority "Medium"'); 
+      await And('user validates the support ticket creation message "success"'); 
+      await When('user search the support in search box ""'); 
+      await Then('user validates the searched support  details "" in the table "failure"'); 
+    });
+
+    test('Example #2', async ({ When, Then, And }) => { 
+      await When('user clicks the Log Support Ticket button'); 
+      await Then('user enters the organization name "Test Organisation"'); 
+      await When('user enters the subject "Database connection issue"'); 
+      await And('user selects the category "General Support"'); 
+      await And('user selects the priority "Medium"'); 
+      await And('user validates the support ticket creation message "success"'); 
+      await When('user search the support in search box "Test Organisation"'); 
+      await Then('user validates the searched support  details "Test Organisation" in the table "success"'); 
+    });
+
+  });
+
+  test('Verify Total Support Tickets count with page content', async ({ When, Then, And }) => { 
+    await When('user clicks the Log Support Ticket button'); 
+    await Then('user enters the organization name "Test Organization"'); 
+    await When('user enters the subject "Database connection issue"'); 
+    await And('user selects the category "General Support"'); 
+    await And('user selects the priority "Medium"'); 
+    await And('user validates the support ticket creation message "success"'); 
+    await Then('user validates Total Support Tickets count with page content'); 
+  });
+
+  test('Verify Open Escalations count with page content', async ({ When, Then, And }) => { 
+    await When('user clicks the Log Support Ticket button'); 
+    await Then('user enters the organization name "Test Organization"'); 
+    await When('user enters the subject "Database connection issue"'); 
+    await And('user selects the category "General Support"'); 
+    await And('user selects the priority "High"'); 
+    await And('user validates the support ticket creation message "success"'); 
+    await Then('user validates Open Escalations count with page content'); 
+  });
+
+  test('Verify Resolved Cases count with page content', async ({ Then }) => { 
+    await Then('user validates Resolved Cases count with page content'); 
+  });
+
+});
+
+// == technical section ==
+
+test.beforeEach('BeforeEach Hooks', ({ $runScenarioHooks, page }) => $runScenarioHooks('before', { page }));
+
+test.use({
+  $test: [({}, use) => use(test), { scope: 'test', box: true }],
+  $uri: [({}, use) => use('features\\Suppotandfeedback.feature'), { scope: 'test', box: true }],
+  $bddFileData: [({}, use) => use(bddFileData), { scope: "test", box: true }],
+});
+
+const bddFileData = [ // bdd-data-start
+  {"pwTestLine":11,"pickleLine":7,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":12,"gherkinStepLine":8,"keywordType":"Outcome","textWithKeyword":"Then user validates the support and feedback page content","stepMatchArguments":[]},{"pwStepLine":13,"gherkinStepLine":9,"keywordType":"Action","textWithKeyword":"When user validates the summary cards details in support and feedback page menu","stepMatchArguments":[]},{"pwStepLine":14,"gherkinStepLine":10,"keywordType":"Action","textWithKeyword":"When user clicks log support button","stepMatchArguments":[]},{"pwStepLine":15,"gherkinStepLine":11,"keywordType":"Outcome","textWithKeyword":"Then user validates the log support page content","stepMatchArguments":[]}]},
+  {"pwTestLine":20,"pickleLine":23,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":21,"gherkinStepLine":14,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":22,"gherkinStepLine":15,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"\"","stepMatchArguments":[{"group":{"start":34,"value":"\"\"","children":[{"start":35,"value":"","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":23,"gherkinStepLine":16,"keywordType":"Action","textWithKeyword":"When user enters the subject \"\"","stepMatchArguments":[{"group":{"start":24,"value":"\"\"","children":[{"start":25,"value":"","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":24,"gherkinStepLine":17,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":25,"gherkinStepLine":18,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":26,"gherkinStepLine":19,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"failure\"","stepMatchArguments":[{"group":{"start":51,"value":"\"failure\"","children":[{"start":52,"value":"failure","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":29,"pickleLine":24,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":30,"gherkinStepLine":14,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":31,"gherkinStepLine":15,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organization\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organization\"","children":[{"start":35,"value":"Test Organization","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":32,"gherkinStepLine":16,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":33,"gherkinStepLine":17,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":34,"gherkinStepLine":18,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":35,"gherkinStepLine":19,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":40,"pickleLine":28,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":41,"gherkinStepLine":29,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":42,"gherkinStepLine":30,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organization\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organization\"","children":[{"start":35,"value":"Test Organization","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":43,"gherkinStepLine":31,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":44,"gherkinStepLine":32,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":45,"gherkinStepLine":33,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":46,"gherkinStepLine":34,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":47,"gherkinStepLine":35,"keywordType":"Outcome","textWithKeyword":"Then user validates created support ticket reflected in the list","stepMatchArguments":[]}]},
+  {"pwTestLine":52,"pickleLine":49,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":53,"gherkinStepLine":38,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":54,"gherkinStepLine":39,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organisation\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organisation\"","children":[{"start":35,"value":"Test Organisation","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":55,"gherkinStepLine":40,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":56,"gherkinStepLine":41,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":57,"gherkinStepLine":42,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":58,"gherkinStepLine":43,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":59,"gherkinStepLine":44,"keywordType":"Action","textWithKeyword":"When user search the support in search box \"\"","stepMatchArguments":[{"group":{"start":38,"value":"\"\"","children":[{"start":39,"value":"","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":60,"gherkinStepLine":45,"keywordType":"Outcome","textWithKeyword":"Then user validates the searched support  details \"\" in the table \"failure\"","stepMatchArguments":[{"group":{"start":45,"value":"\"\"","children":[{"start":46,"value":"","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":61,"value":"\"failure\"","children":[{"start":62,"value":"failure","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":63,"pickleLine":50,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":64,"gherkinStepLine":38,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":65,"gherkinStepLine":39,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organisation\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organisation\"","children":[{"start":35,"value":"Test Organisation","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":66,"gherkinStepLine":40,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":67,"gherkinStepLine":41,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":68,"gherkinStepLine":42,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":69,"gherkinStepLine":43,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":70,"gherkinStepLine":44,"keywordType":"Action","textWithKeyword":"When user search the support in search box \"Test Organisation\"","stepMatchArguments":[{"group":{"start":38,"value":"\"Test Organisation\"","children":[{"start":39,"value":"Test Organisation","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":71,"gherkinStepLine":45,"keywordType":"Outcome","textWithKeyword":"Then user validates the searched support  details \"Test Organisation\" in the table \"success\"","stepMatchArguments":[{"group":{"start":45,"value":"\"Test Organisation\"","children":[{"start":46,"value":"Test Organisation","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"},{"group":{"start":78,"value":"\"success\"","children":[{"start":79,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]}]},
+  {"pwTestLine":76,"pickleLine":52,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":77,"gherkinStepLine":53,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":78,"gherkinStepLine":54,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organization\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organization\"","children":[{"start":35,"value":"Test Organization","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":79,"gherkinStepLine":55,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":80,"gherkinStepLine":56,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":81,"gherkinStepLine":57,"keywordType":"Action","textWithKeyword":"And user selects the priority \"Medium\"","stepMatchArguments":[{"group":{"start":26,"value":"\"Medium\"","children":[{"start":27,"value":"Medium","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":82,"gherkinStepLine":58,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":83,"gherkinStepLine":59,"keywordType":"Outcome","textWithKeyword":"Then user validates Total Support Tickets count with page content","stepMatchArguments":[]}]},
+  {"pwTestLine":86,"pickleLine":62,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":87,"gherkinStepLine":63,"keywordType":"Action","textWithKeyword":"When user clicks the Log Support Ticket button","stepMatchArguments":[]},{"pwStepLine":88,"gherkinStepLine":64,"keywordType":"Outcome","textWithKeyword":"Then user enters the organization name \"Test Organization\"","stepMatchArguments":[{"group":{"start":34,"value":"\"Test Organization\"","children":[{"start":35,"value":"Test Organization","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":89,"gherkinStepLine":65,"keywordType":"Action","textWithKeyword":"When user enters the subject \"Database connection issue\"","stepMatchArguments":[{"group":{"start":24,"value":"\"Database connection issue\"","children":[{"start":25,"value":"Database connection issue","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":90,"gherkinStepLine":66,"keywordType":"Action","textWithKeyword":"And user selects the category \"General Support\"","stepMatchArguments":[{"group":{"start":26,"value":"\"General Support\"","children":[{"start":27,"value":"General Support","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":91,"gherkinStepLine":67,"keywordType":"Action","textWithKeyword":"And user selects the priority \"High\"","stepMatchArguments":[{"group":{"start":26,"value":"\"High\"","children":[{"start":27,"value":"High","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":92,"gherkinStepLine":68,"keywordType":"Action","textWithKeyword":"And user validates the support ticket creation message \"success\"","stepMatchArguments":[{"group":{"start":51,"value":"\"success\"","children":[{"start":52,"value":"success","children":[{}]},{"children":[{}]}]},"parameterTypeName":"string"}]},{"pwStepLine":93,"gherkinStepLine":69,"keywordType":"Outcome","textWithKeyword":"Then user validates Open Escalations count with page content","stepMatchArguments":[]}]},
+  {"pwTestLine":96,"pickleLine":71,"tags":[],"steps":[{"pwStepLine":7,"gherkinStepLine":4,"keywordType":"Context","textWithKeyword":"Given user login superadmin page successfully","isBg":true,"stepMatchArguments":[]},{"pwStepLine":8,"gherkinStepLine":5,"keywordType":"Action","textWithKeyword":"When user navigates to supportandfeedback page","isBg":true,"stepMatchArguments":[]},{"pwStepLine":97,"gherkinStepLine":72,"keywordType":"Outcome","textWithKeyword":"Then user validates Resolved Cases count with page content","stepMatchArguments":[]}]},
+]; // bdd-data-end
