@@ -1,0 +1,2 @@
+New Template Page Content: Create Notification Template
+Notification Creation Success Message: Template created successfully

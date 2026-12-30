@@ -1,0 +1,2 @@
+visible password after clicking eye symbol
+Error message displayed:Invalid email or password

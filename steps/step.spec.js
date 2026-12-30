@@ -41,11 +41,13 @@ When('user clicks Remember session', async ({}) => {
  await loginPage.clickSignInbutton()
     switch (status.trim().toLowerCase()) {
       case 'emptyfailure':
+        await expect(loginPage.page).toHaveURL(/adminlogin/)
         const validationmessage = await loginPage.emailIdInput.evaluate((el) => el.validationMessage);
                 console.log("Validation Message:", validationmessage);
                 expect(validationmessage).toBe("Please fill out this field.");
         break;
       case 'failure':
+        await expect(loginPage.page).toHaveURL(/adminlogin/)
         await expect(loginPage.errormessage).toBeVisible()
         const errormessage = await loginPage.errormessage.textContent()
         console.log('Error message displayed:' + errormessage)
@@ -63,6 +65,11 @@ When('user clicks Remember session', async ({}) => {
     
 });
 
+Then('user validates the visible eye symbol of password', async ({}) => {
+  await loginPage.showPassword()
+ await expect(loginPage.passwordInput).toHaveAttribute("type", "text")
+  console.log("visible password after clicking eye symbol")
+});
 
 
 

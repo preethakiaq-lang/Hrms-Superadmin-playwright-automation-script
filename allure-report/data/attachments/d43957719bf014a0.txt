@@ -1,0 +1,2 @@
+Edit Template Page Content: Edit Notification Template
+Notification Edit Success Message: Template updated successfully

@@ -1,0 +1,265 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: features\Tenantmanagement.feature.spec.js >> HRMS super Admin panel Tenant management >> Verify Tenant management  list details
+- Location: .features-gen\features\Tenantmanagement.feature.spec.js:114:7
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - region "Notifications Alt+T"
+  - generic [ref=e3]:
+    - navigation [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - button "Toggle Sidebar" [ref=e7] [cursor=pointer]
+          - generic [ref=e12]:
+            - generic [ref=e13]: HRMS
+            - generic [ref=e14]: Platform Super Admin
+        - textbox "Search tenants, subscriptions, modules..." [ref=e19]
+        - generic [ref=e20]:
+          - generic [ref=e21]: Cluster Healthy
+          - button "Notifications" [ref=e24] [cursor=pointer]
+          - button "S superadmin@hrms.com Root Administrator" [ref=e29] [cursor=pointer]:
+            - generic [ref=e30]: S
+            - generic [ref=e31]:
+              - generic [ref=e32]: superadmin@hrms.com
+              - generic [ref=e33]: Root Administrator
+    - generic [ref=e36]:
+      - complementary [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e45]:
+            - generic [ref=e46]: Super Admin
+            - generic [ref=e47]: Platform Console
+          - textbox "Search navigation..." [ref=e53]
+        - generic [ref=e54]:
+          - link "Global Dashboard" [ref=e55] [cursor=pointer]:
+            - /url: /dashboard
+          - link "Tenant Management" [ref=e62] [cursor=pointer]:
+            - /url: /tenant
+          - button "Users & Roles" [ref=e71] [cursor=pointer]
+          - link "Subscription & Billing" [ref=e81] [cursor=pointer]:
+            - /url: /subscription_billing
+          - link "Notification Templates" [ref=e87] [cursor=pointer]:
+            - /url: /notification_templates
+          - link "Analytics & Reports" [ref=e92] [cursor=pointer]:
+            - /url: /analytics_reports
+          - link "Support & Feedback" [ref=e99] [cursor=pointer]:
+            - /url: /support_feedback
+        - generic [ref=e106]:
+          - generic [ref=e107]: Services Online
+          - generic [ref=e110]: 13/13
+      - generic [ref=e112]:
+        - generic [ref=e113]:
+          - generic [ref=e114]:
+            - heading "Tenant & Organization Management" [level=1] [ref=e115]
+            - paragraph [ref=e116]: Manage multi-tenant isolation strategies, database provisioning, and enterprise plans
+          - button "Add New Tenant" [ref=e117] [cursor=pointer]
+        - generic [ref=e122]:
+          - generic [ref=e124]:
+            - paragraph [ref=e125]: Total Tenants
+            - heading "5" [level=3] [ref=e126]
+            - paragraph [ref=e127]: Registered Organizations
+          - generic [ref=e136]:
+            - paragraph [ref=e137]: Active Tenants
+            - heading "2" [level=3] [ref=e138]
+            - paragraph [ref=e139]: Operational Instances
+          - generic [ref=e145]:
+            - paragraph [ref=e146]: Dedicated DBs
+            - heading "1" [level=3] [ref=e147]
+            - paragraph [ref=e148]: Separate Tenant Databases
+          - generic [ref=e156]:
+            - paragraph [ref=e157]: Total Licenses
+            - heading "210" [level=3] [ref=e158]
+            - paragraph [ref=e159]: Allocated User Seats
+        - generic [ref=e166]:
+          - textbox "Search tenant name, code, domain, email..." [ref=e171]
+          - generic [ref=e172]:
+            - combobox [ref=e173] [cursor=pointer]:
+              - option "All Statuses" [selected]
+              - option "Active"
+              - option "Suspended / Inactive"
+            - combobox [ref=e174] [cursor=pointer]:
+              - option "All DB Strategies" [selected]
+              - option "Shared Database"
+              - option "Dedicated Database"
+        - generic [ref=e175]:
+          - table [ref=e177]:
+            - rowgroup [ref=e178]:
+              - row [ref=e179]:
+                - columnheader "Organization" [ref=e180]
+                - columnheader "Tenant Code" [ref=e181]
+                - columnheader "Domain" [ref=e182]
+                - columnheader "Database Strategy" [ref=e183]
+                - columnheader "Plan & Licenses" [ref=e184]
+                - columnheader "Status" [ref=e185]
+                - columnheader "Created Date" [ref=e186]
+                - columnheader "Actions" [ref=e187]
+            - rowgroup [ref=e188]:
+              - row [ref=e189]:
+                - cell "T Test Tenant test@example.com" [ref=e190]:
+                  - generic [ref=e191]:
+                    - generic [ref=e192]: T
+                    - generic [ref=e193]:
+                      - generic [ref=e194]: Test Tenant
+                      - generic [ref=e195]: test@example.com
+                - cell "TT002" [ref=e196]
+                - cell "testtenant .hrms.com" [ref=e197]:
+                  - generic [ref=e198]:
+                    - generic [ref=e199]: testtenant
+                    - generic [ref=e200]: .hrms.com
+                - cell "Shared DB" [ref=e201]
+                - cell "Professional 10 seats" [ref=e208]:
+                  - generic [ref=e209]: Professional
+                  - generic [ref=e210]: 10 seats
+                - cell "Suspended" [ref=e211]
+                - cell "12/23/2026" [ref=e213]
+                - cell [ref=e214]:
+                  - generic [ref=e215]:
+                    - button "View Details" [active] [ref=e216] [cursor=pointer]
+                    - button "Activate Tenant" [ref=e220] [cursor=pointer]
+                    - button "Archive Tenant" [ref=e224] [cursor=pointer]
+              - row [ref=e231]:
+                - cell "Z zczvczxv preetha.kiaq@gmail.com" [ref=e232]:
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: Z
+                    - generic [ref=e235]:
+                      - generic [ref=e236]: zczvczxv
+                      - generic [ref=e237]: preetha.kiaq@gmail.com
+                - cell "XVCXV" [ref=e238]
+                - cell "vxvx .hrms.com" [ref=e239]:
+                  - generic [ref=e240]:
+                    - generic [ref=e241]: vxvx
+                    - generic [ref=e242]: .hrms.com
+                - cell "Dedicated DB" [ref=e243]
+                - cell "Professional 50 seats" [ref=e251]:
+                  - generic [ref=e252]: Professional
+                  - generic [ref=e253]: 50 seats
+                - cell "Active" [ref=e254]
+                - cell "12/23/2026" [ref=e256]
+                - cell [ref=e257]:
+                  - generic [ref=e258]:
+                    - button "View Details" [ref=e259] [cursor=pointer]
+                    - button "Suspend Tenant" [ref=e263] [cursor=pointer]
+                    - button "Archive Tenant" [ref=e267] [cursor=pointer]
+              - row [ref=e274]:
+                - cell "C company office@gmail.com" [ref=e275]:
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: C
+                    - generic [ref=e278]:
+                      - generic [ref=e279]: company
+                      - generic [ref=e280]: office@gmail.com
+                - cell "12345" [ref=e281]
+                - cell "hr .hrms.com" [ref=e282]:
+                  - generic [ref=e283]:
+                    - generic [ref=e284]: hr
+                    - generic [ref=e285]: .hrms.com
+                - cell "Shared DB" [ref=e286]
+                - cell "Business 50 seats" [ref=e293]:
+                  - generic [ref=e294]: Business
+                  - generic [ref=e295]: 50 seats
+                - cell "Suspended" [ref=e296]
+                - cell "12/22/2026" [ref=e298]
+                - cell [ref=e299]:
+                  - generic [ref=e300]:
+                    - button "View Details" [ref=e301] [cursor=pointer]
+                    - button "Activate Tenant" [ref=e305] [cursor=pointer]
+                    - button "Archive Tenant" [ref=e309] [cursor=pointer]
+              - row [ref=e316]:
+                - cell "T Test 1 test@gmail.com" [ref=e317]:
+                  - generic [ref=e318]:
+                    - generic [ref=e319]: T
+                    - generic [ref=e320]:
+                      - generic [ref=e321]: Test 1
+                      - generic [ref=e322]: test@gmail.com
+                - cell "TEST10002" [ref=e323]
+                - cell "testtech2 .hrms.com" [ref=e324]:
+                  - generic [ref=e325]:
+                    - generic [ref=e326]: testtech2
+                    - generic [ref=e327]: .hrms.com
+                - cell "Shared DB" [ref=e328]
+                - cell "Professional 50 seats" [ref=e335]:
+                  - generic [ref=e336]: Professional
+                  - generic [ref=e337]: 50 seats
+                - cell "Suspended" [ref=e338]
+                - cell "12/17/2026" [ref=e340]
+                - cell [ref=e341]:
+                  - generic [ref=e342]:
+                    - button "View Details" [ref=e343] [cursor=pointer]
+                    - button "Activate Tenant" [ref=e347] [cursor=pointer]
+                    - button "Archive Tenant" [ref=e351] [cursor=pointer]
+              - row [ref=e358]:
+                - cell "T Test Tech sivashankarrajendran13@gmail.com" [ref=e359]:
+                  - generic [ref=e360]:
+                    - generic [ref=e361]: T
+                    - generic [ref=e362]:
+                      - generic [ref=e363]: Test Tech
+                      - generic [ref=e364]: sivashankarrajendran13@gmail.com
+                - cell "TESTTECH0001" [ref=e365]
+                - cell "testtech .hrms.com" [ref=e366]:
+                  - generic [ref=e367]:
+                    - generic [ref=e368]: testtech
+                    - generic [ref=e369]: .hrms.com
+                - cell "Shared DB" [ref=e370]
+                - cell "Professional 50 seats" [ref=e377]:
+                  - generic [ref=e378]: Professional
+                  - generic [ref=e379]: 50 seats
+                - cell "Active" [ref=e380]
+                - cell "12/17/2026" [ref=e382]
+                - cell [ref=e383]:
+                  - generic [ref=e384]:
+                    - button "View Details" [ref=e385] [cursor=pointer]
+                    - button "Suspend Tenant" [ref=e389] [cursor=pointer]
+                    - button "Archive Tenant" [ref=e393] [cursor=pointer]
+          - generic [ref=e400]:
+            - generic [ref=e401]:
+              - text: Showing
+              - strong [ref=e402]: "5"
+              - text: of
+              - strong [ref=e403]: "5"
+              - text: tenants
+            - generic [ref=e404]:
+              - button [disabled] [ref=e405] [cursor=pointer]
+              - generic [ref=e408]: Page 1 of 1
+              - button [disabled] [ref=e409] [cursor=pointer]
+        - generic [ref=e413]:
+          - generic [ref=e414]:
+            - generic [ref=e415]:
+              - generic [ref=e416]: T
+              - generic [ref=e417]:
+                - heading "Test Tenant" [level=3] [ref=e418]
+                - paragraph [ref=e419]: "Code: TT002"
+            - button "✕" [ref=e420]
+          - generic [ref=e421]:
+            - generic [ref=e422]:
+              - generic [ref=e423]: Database Strategy
+              - text: Shared Database
+            - generic [ref=e424]:
+              - generic [ref=e425]: Database Name
+              - generic [ref=e426]: postgres
+            - generic [ref=e427]:
+              - generic [ref=e428]: Subscription Plan
+              - text: Professional
+            - generic [ref=e429]:
+              - generic [ref=e430]: Allocated Licenses
+              - generic [ref=e431]: 10 seats
+            - generic [ref=e432]:
+              - generic [ref=e433]: Company Email
+              - generic [ref=e434]: test@example.com
+            - generic [ref=e435]:
+              - generic [ref=e436]: Phone Number
+              - text: "1234567890"
+          - button "Close" [ref=e438] [cursor=pointer]
+```

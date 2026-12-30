@@ -1,0 +1,4 @@
+Total Tenants5 2 Active•0 TrialMonthly Revenue (MRR)$198Est. Annual: $2,376Allocated Licenses210Across 2 active organizationsDatabase Strategy4 Shared1 Dedicated• Supabase PostgreSQL 17
+ Tenant Growth & Onboarding Trend
+Microservices & Infrastructure TelemetryHEALTHY Postgres (Supabase SSL) Kafka Broker :9092 Redis Cache :6379API GatewayPort 30007msEmployeePort 30018msAttendancePort 30027msAuthPort 30038msLeavePort 30048msPayrollPort 300510msRecruitmentPort 300610msNotificationPort 30086msShiftPort 30096msTenantPort 301024msTicketPort 301111msExitPort 301210msAssetPort 301311ms
+API GatewayPort 30007msEmployeePort 30018msAttendancePort 30027msAuthPort 30038msLeavePort 30048msPayrollPort 300510msRecruitmentPort 300610msNotificationPort 30086msShiftPort 30096msTenantPort 301024msTicketPort 301111msExitPort 301210msAssetPort 301311ms

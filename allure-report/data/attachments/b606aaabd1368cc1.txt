@@ -1,0 +1,2 @@
+Subscription Page Content:  Subscription & Plan Management
+Success Message: Plan deleted successfully

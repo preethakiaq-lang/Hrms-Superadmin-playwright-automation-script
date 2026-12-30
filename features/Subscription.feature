@@ -19,7 +19,7 @@ Background:
 Examples:
     |plancode|Displayname|monthlyprice|currency|Descriptionname|status|
     |        |           |            |        |               |failure|
-    |Plan004 |Test Plan  |  100       | USD    |This is a test plan description|success|
+    |Plan008 |Test Plan  |  100       | USD    |This is a test plan description|success|
 
     Scenario Outline:verify subscription page content edit option
     Given user clicks edit button and validates the subscription edit page content
@@ -43,7 +43,7 @@ Examples:
     
     
  
-  Scenario Outline: Verify Transactions and Invoices search and filters
+Scenario Outline: Verify Transactions and Invoices search and filters
     When user clicks the Transactions & Invoices tab
     Then user validates the transaction history section
     Then user validates the empty transaction message
@@ -57,4 +57,3 @@ Examples:
     |searchinvoice|statusfilter|gatewayfilter|status|
     |             |All Statuses         |All Statuses |failure|
     |INV0001     |Pending              |All Statuses |Success|
-    

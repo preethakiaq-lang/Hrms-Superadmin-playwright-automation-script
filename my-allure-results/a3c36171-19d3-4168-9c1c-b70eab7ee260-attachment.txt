@@ -1,0 +1,2 @@
+visible password after clicking eye symbol
+Validation Message: Please fill in this field.

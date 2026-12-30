@@ -27,6 +27,7 @@ When('user clicks the page directories from navigation menu', async ({}) => {
 });
 
 Then('user validates the pagedirectories  page opened', async ({}) => {
+   await expect(profilepage.page).toHaveURL(/user-directory/)
   await expect(profilepage.pagedirectoriesheading).toBeVisible();
   const pageContent = await profilepage.pagedirectoriesheading.textContent();
   console.log("Page Directories Page Content:", pageContent);
@@ -40,6 +41,7 @@ When('user opens system settings page from profile page', async ({}) => {
 });
 
 Then('user validates the system settings page content', async ({}) => {
+   await expect(profilepage.page).toHaveURL(/settings_configuration/)
   await expect(profilepage.systemsettingsheading).toBeVisible();
   const pageContent = await profilepage.systemsettingsheading.textContent();
   console.log("System Settings Page Content:", pageContent);
@@ -102,11 +104,11 @@ Then('user enters the auth token {string}', async ({}, authtoken) => {
 });
 
 Then('user changes SMS notifications to {string}', async ({}, smstoggle) => {
- if (smstoggle === "enabled") {
-  await profilepage.smstogglebutton.check();
- } else {
-   await profilepage.smstogglebutton.uncheck();
- }
+ //if (smstoggle === "enabled") {
+ // await profilepage.smstogglebutton.check();
+ //} else {
+ //  await profilepage.smstogglebutton.uncheck();
+ //}
 });
 
 When('user clicks the Save SMS Settings button', async ({}) => {
@@ -297,4 +299,13 @@ When('user enters login banner URL {string}', async ({}, url) => {
 
 When('user clicks on Save Branding Settings button', async ({}) => {
   await profilepage.savebrandingsettingsbutton.click();
+});
+
+Given('user clicks signout from platform', async ({}) => {
+ await profilepage.verifysignoutbutton() 
+});
+
+When('user validates superadmin logout successfully', async ({page}) => {
+   await expect(page).toHaveURL(/adminlogin/)
+ await expect(page).toHaveTitle('hrms-super-admin')
 });

@@ -14,6 +14,7 @@ When('user navigates to supportandfeedback page', async ({}) => {
 });
 
 Then('user validates the support and feedback page content', async ({}) => {
+   await expect(supportpage.page).toHaveURL(/support_feedback/)
   await expect(supportpage.supportbuttonheading).toBeVisible();
   const pageContent = await supportpage.supportbuttonheading.textContent();
   console.log("Support and Feedback Page Content:", pageContent);
@@ -59,7 +60,7 @@ Then('user validates the support ticket creation message {string}', async ({}, t
   if (ticketcreationstatus === "failure") {
     const validationmessage = await supportpage.organisationname.evaluate((element) => element.validationMessage);
     console.log("Validation Message:", validationmessage);
-    expect(validationmessage).toBe("Please fill in this field.");
+    expect(validationmessage).toBe("Please fill out this field.");
   }
   else {
     const successmessage = await supportpage.successmessage.textContent();

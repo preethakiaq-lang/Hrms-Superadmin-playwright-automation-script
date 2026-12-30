@@ -1,0 +1,3 @@
+Support and Feedback Page Content:  Platform Support & Feedback Management
+Support and Feedback Page Summary Cards Content: Total Support Tickets0Open Escalations0Resolved Cases0
+Log Support Ticket Page Content: Log Support Ticket

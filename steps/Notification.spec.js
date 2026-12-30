@@ -15,7 +15,7 @@ When('user navigates to Notification page', async ({}) => {
 });
 
 Then('user validates the Notification page content', async ({}) => {
-  //await expect(this.page).toHaveURL(/notification_templates/)
+  await expect(notificationpage.page).toHaveURL(/notification_templates/)
   await expect(notificationpage.notificationheading).toBeVisible();
   const pageContent = await notificationpage.notificationheading.textContent();
   console.log("Notification Page Content:", pageContent);
@@ -90,6 +90,7 @@ Then('user selects the next step button and validates the notification creation 
     const validationmessage = await notificationpage.notificationname.evaluate((el) => el.validationMessage);
         console.log("Validation Message:", validationmessage);
         expect(validationmessage).toBe("Please fill out this field.");
+        
   }
   else {
     const successMessage = await notificationpage.successmessage.textContent();

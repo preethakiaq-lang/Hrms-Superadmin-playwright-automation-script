@@ -1,0 +1,2 @@
+Tenant management page heading is:Tenant & Organization Management
+Tenant management page heading is:Add New Tenant

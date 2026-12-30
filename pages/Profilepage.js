@@ -89,6 +89,7 @@ export class Profilepage{
         this.enforce2fatogglebutton=page.getByText("Enforce 2FA", { exact: true }).locator("xpath=following::button[1]")
         this.savesystembutton=page.getByRole("button", { name: "Save System Settings", exact: true })
         this.profplatformle=page.getByRole("button", { name: "Platform", exact: true })
+        this.signout=page.getByRole("button",{name: "Sign Out of Platform", exact: true})
     }
     async verifyprofilebutton(){
         await this.profilebutton.click()
@@ -247,5 +248,8 @@ async verifysystembutton(){
     }
     async verifyplatformbutton(){
         await this.profplatformle.click()
+    }
+    async verifysignoutbutton(){
+        await this.signout.click()
     }
 }

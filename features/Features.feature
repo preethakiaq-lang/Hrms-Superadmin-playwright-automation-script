@@ -4,6 +4,7 @@ Feature:HRMS super Admin panel
         Given User is on  super admin login page
         When User enters super admin Email id "<Emailid>"
         When user enters super admin password "<Password>"
+        Then user validates the visible eye symbol of password
         And  user clicks Remember session 
         Then user validates the login functionality "<status>"
 

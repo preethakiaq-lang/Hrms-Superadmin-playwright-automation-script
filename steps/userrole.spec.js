@@ -19,6 +19,7 @@ When('user selects the user directories from navigation menu', async ({}) => {
 });
 
 Then('user validates the user and roles management page content', async ({}) => {
+  await expect(Userrolepage.page).toHaveURL(/user-directory/)
     await expect(Userrolepage.userroleheader).toBeVisible();
    const userheader = await Userrolepage.userroleheader.textContent();
    console.log("UserRole header:", userheader);
@@ -76,6 +77,7 @@ Then('user validates with platform  created  with status  {string}', async ({}, 
 
 When('user clicks create new role button', async ({}) => {
   await Userrolepage.clickcreateuserrolebutton();
+   await expect(Userrolepage.page).toHaveURL(/role/)
   await expect(Userrolepage.createroleheheader).toBeVisible();
   const createroleheheader = await Userrolepage.createroleheheader.textContent();
   console.log("Create Role Header:", createroleheheader);

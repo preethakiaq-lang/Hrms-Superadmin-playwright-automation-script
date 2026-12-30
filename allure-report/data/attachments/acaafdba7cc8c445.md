@@ -1,0 +1,269 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: features\Subscription.feature.spec.js >> HRMS super Admin panel subscription management >> verify subscription page content >> Example #2
+- Location: .features-gen\features\Subscription.feature.spec.js:25:9
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole('alert').filter({ hasText: /Subscription plan created successfully/ }).first()
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" getByRole('alert').filter({ hasText: /Subscription plan created successfully/ }).first() with timeout 5000ms
+  - waiting for getByRole('alert').filter({ hasText: /Subscription plan created successfully/ }).first()
+
+```
+
+```yaml
+- region "Notifications Alt+T":
+  - img
+  - text: Already exists in this plan
+  - button "close"
+  - progressbar "notification timer"
+- navigation:
+  - button "Toggle Sidebar"
+  - text: HRMS Platform Super Admin
+  - textbox "Search tenants, subscriptions, modules..."
+  - text: Cluster Healthy
+  - button "Notifications"
+  - button "S superadmin@hrms.com Root Administrator"
+- complementary:
+  - text: Super Admin Platform Console
+  - textbox "Search navigation..."
+  - link "Global Dashboard":
+    - /url: /dashboard
+  - link "Tenant Management":
+    - /url: /tenant
+  - button "Users & Roles"
+  - link "Subscription & Billing":
+    - /url: /subscription_billing
+  - link "Notification Templates":
+    - /url: /notification_templates
+  - link "Analytics & Reports":
+    - /url: /analytics_reports
+  - link "Support & Feedback":
+    - /url: /support_feedback
+  - text: Services Online 13/13
+- heading "Subscription & Plan Management" [level=1]
+- paragraph: Configure subscription tiers, manage real-time billing transactions, and inspect platform telemetry
+- button "Refresh"
+- button "New Subscription Plan"
+- button "Subscription Tiers & Features"
+- button "Billing & MRR Overview"
+- button "Transactions & Invoices"
+- text: PLAN003
+- button "Edit Plan"
+- button "Delete Plan"
+- heading "PLAN003" [level=3]
+- paragraph: Core HR plan
+- text: $100.00 / USD month Features & Limits Default standard access Version 1 Active ENTERPRISE
+- button "Edit Plan"
+- button "Delete Plan"
+- heading "Enterprise Tier" [level=3]
+- paragraph: Uncapped enterprise edition with ATS Recruitment, Grievances, Exits, API & SSO
+- text: $299.00 / USD month Features & Limits DEPARTMENT MANAGEMENT 1 ATTENDANCE TRACKING 1 TIMESHEET MANAGEMENT 1 SHIFT MANAGEMENT 1 LEAVE MANAGEMENT 1 PAYROLL MANAGEMENT 1 + 17 additional features Version 1 Active
+- heading "Create Subscription Plan" [level=3]
+- button
+- text: Plan Code
+- textbox "e.g. ENTERPRISE_PLUS": Plan003
+- text: Display Name
+- textbox "e.g. Enterprise Plus Tier": Test Plan
+- text: Monthly Price
+- spinbutton: "100"
+- text: Currency
+- textbox: USD
+- text: Description
+- textbox "Summary of modules and capabilities provided": This is a test plan description
+- button "Cancel"
+- button "Create Plan"
+```
+
+# Test source
+
+```ts
+  1   | import { createBdd } from "playwright-bdd";
+  2   | import { expect } from "allure-playwright";
+  3   | import { Subscriptionpage } from "../pages/Subscriptionpage.js";
+  4   | const { Given, When, Then, Before } = createBdd();
+  5   | 
+  6   | /** @type {Subscriptionpage} */
+  7   | let subscriptionpage;
+  8   | 
+  9   | Before(async ({ page }) => {
+  10  |   subscriptionpage = new Subscriptionpage(page);
+  11  | });
+  12  | 
+  13  | 
+  14  | When('user navigates to subscription page', async ({}) => {
+  15  |   await subscriptionpage.verifysubscriptionbilling();
+  16  |   await expect(subscriptionpage.subscriptionheading).toBeVisible();
+  17  |   const subscriptionpageheading = await subscriptionpage.subscriptionheading.textContent();
+  18  |   console.log("Subscription Page Content:", subscriptionpageheading);
+  19  | });
+  20  | 
+  21  | Then('user validates the subscription page content', async ({}) => {
+  22  |   await expect(subscriptionpage.subscriptionpagedetails).toBeVisible();
+  23  |   const subscriptionpagecontent = await subscriptionpage.subscriptionpagedetails.allTextContents();
+  24  |    console.log(subscriptionpagecontent.join('\n'));
+  25  |   //console.log("Subscription Page Content:", subscriptionpagecontent);
+  26  | });
+  27  | 
+  28  | When('user clicks the refresh button and validates the subscription page content', async ({}) => {
+  29  |   await subscriptionpage.refreshsubscriptionpage();
+  30  |   await expect(subscriptionpage.subscriptionpagedetails).toBeVisible();
+  31  |   const subscriptionpagedetails = await subscriptionpage.subscriptionpagedetails.allTextContents();
+  32  |   console.log(subscriptionpagedetails.join('\n'));
+  33  |   //console.log("Subscription Page Content:", subscriptionpagedetails);
+  34  | });
+  35  | 
+  36  | When('use clicks New subscription button and validates the subscription creation page content', async ({}) => {
+  37  |   await subscriptionpage.clicknewsubscriptionplan();
+  38  |   await expect(subscriptionpage.newsubscriptionpageheader).toBeVisible();
+  39  |   const subscriptioncreationpageheader = await subscriptionpage.newsubscriptionpageheader.textContent();
+  40  |   console.log("Subscription Creation Page Content:", subscriptioncreationpageheader);
+  41  | });
+  42  | 
+  43  | 
+  44  | When('user enters the subscription plancode {string}', async ({}, plancode) => {
+  45  |   await subscriptionpage.entersubscriptionplancode(plancode);
+  46  | });
+  47  | 
+  48  | When('user enters the Displayname {string}', async ({}, Displayname) => {
+  49  |   await subscriptionpage.entersubscriptiondisplayname(Displayname);
+  50  | });
+  51  | 
+  52  | When('user enters the monthly price {string}', async ({}, monthlyprice) => {
+  53  |   await subscriptionpage.entersubscriptionmonthlyprice(monthlyprice);
+  54  | });
+  55  | 
+  56  | When('user enters the currency {string}', async ({}, currency) => {
+  57  |   await subscriptionpage.entersubscriptioncurrency(currency);
+  58  | });
+  59  | 
+  60  | When('user enters the Descriptionname {string}', async ({}, Descriptionname) => {
+  61  |   await subscriptionpage.entersubscriptiondescription(Descriptionname);
+  62  |  // await subscriptionpage.entersubscriptiondescription(Descriptionname);
+  63  | });
+  64  | 
+  65  | Then('user validates the subscription created with status {string}', async ({}, status) => {
+  66  |   await subscriptionpage.clickcreateplanbutton();
+  67  |   if(status=="failure"){
+  68  |     const validationmessage = await subscriptionpage.plancode.evaluate((el) => el.validationMessage);
+  69  |     console.log("Validation Message:", validationmessage);
+  70  |     expect(validationmessage).toBe("Please fill out this field.");
+  71  |   }
+  72  |   else{
+> 73  |     await expect(subscriptionpage.successmessage).toBeVisible();
+      |                                                   ^ Error: expect(locator).toBeVisible() failed
+  74  |     const successmessage = await subscriptionpage.successmessage.textContent();
+  75  |     console.log("Success Message:", successmessage);
+  76  |   }
+  77  | 
+  78  | });
+  79  | 
+  80  | Given('user clicks edit button and validates the subscription edit page content', async ({}) => {
+  81  |   await subscriptionpage.clickeditplanbutton()
+  82  |   await expect(subscriptionpage.editheading).toBeVisible();
+  83  |   const subscriptioneditpageheader = await subscriptionpage.editheading.textContent();
+  84  |   console.log("Subscription Creation Page Content:", subscriptioneditpageheader);
+  85  | 
+  86  | });
+  87  | 
+  88  | Then('user validates the subscription updated with status {string}', async ({}, arg) => {
+  89  |   await subscriptionpage.clicksavechangesbutton();
+  90  |     await expect(subscriptionpage.editsuccessmessage).toBeVisible();
+  91  |     const successmessage = await subscriptionpage.editsuccessmessage.textContent();
+  92  |     console.log("Success Message:", successmessage);
+  93  | 
+  94  | });
+  95  | 
+  96  | When('user clicks delete button and validates the subscription delete confirmation message', async ({}) => {
+  97  |  await subscriptionpage.clickdeleteplanbutton()
+  98  | });
+  99  | 
+  100 | When('user cancel the  delete message subscription plan', async ({}) => {
+  101 |     await subscriptionpage.clickcancelbutton()
+  102 |  
+  103 | });
+  104 | 
+  105 | When('user clicks on the confirm delete button and validates the subscription deleted confirmation message', async ({}) => {
+  106 |   await subscriptionpage.clickdeleteplanbutton()
+  107 |   await subscriptionpage.clickdeleteconfirmbutton()
+  108 | });
+  109 | 
+  110 | Then('user validates the subscription deleted with status {string}', async ({}, arg) => {
+  111 |  await expect(subscriptionpage.deletesucess).toBeVisible();
+  112 |     const successmessage = await subscriptionpage.deletesucess.textContent();
+  113 |     console.log("Success Message:", successmessage);
+  114 | });
+  115 | 
+  116 | When('user clicks the Billing & MRR Overview tab', async ({}) => {
+  117 |   await subscriptionpage.clickbillingtab()
+  118 | });
+  119 | 
+  120 | Then('user validates the revenue telemetry section', async ({}) => {
+  121 |   await expect(subscriptionpage.revenueheading).toBeVisible();
+  122 |   const revenueheading = await subscriptionpage.revenueheading.textContent();
+  123 |   console.log("Revenue Telemetry Section Heading:", revenueheading);
+  124 | });
+  125 | 
+  126 | 
+  127 | 
+  128 | When('user clicks the Transactions & Invoices tab', async ({}) => {
+  129 |   await subscriptionpage.clicktransactionstab();
+  130 | });
+  131 | 
+  132 | Then('user validates the transaction history section', async ({}) => {
+  133 |  await expect(subscriptionpage.transactionheading).toBeVisible();
+  134 |   const transactionheading = await subscriptionpage.transactionheading.textContent();
+  135 |   console.log("Transaction History Section Heading:", transactionheading);
+  136 | });
+  137 | 
+  138 | Then('user validates the empty transaction message', async ({}) => {
+  139 |   await expect(subscriptionpage.notransactions).toBeVisible();
+  140 |   const notransactionsmessage = await subscriptionpage.notransactions.textContent();
+  141 |   console.log("Empty Transaction Message:", notransactionsmessage);
+  142 | });
+  143 | 
+  144 | When('user searches the transaction INV-{int}  {string}', async ({}, searchinvoice, arg1) => {
+  145 |   await subscriptionpage.entersearchinvoice(searchinvoice);
+  146 |   await expect(subscriptionpage.searchinvoice).toHaveValue(searchinvoice);
+  147 |  const searchinvoicevalue = await subscriptionpage.searchinvoice.inputValue();
+  148 |   console.log("Searched Invoice Value:", searchinvoicevalue);
+  149 | });
+  150 | 
+  151 | When('user searches the transaction  {string}', async ({}, statusfilter) => {
+  152 |  await subscriptionpage.selectstatusfilter(statusfilter);
+  153 |   const expectedstatusfilter = await subscriptionpage.statusfilterdropdown.textContent();
+  154 |   const actualstatusfilter = await subscriptionpage.pagecontent.textContent();
+  155 | });
+  156 | 
+  157 | 
+  158 | When('user selects every status filter option {string}', async ({}, statusfilter) => {
+  159 |   await subscriptionpage.selectstatusfilter(statusfilter);
+  160 |   const actualstatusfilter = await subscriptionpage.pagecontent.textContent();
+  161 |   console.log("Selected Status Filter Option:", statusfilter);
+  162 |   console.log("Actual Page Content:", actualstatusfilter);
+  163 |   if (actualstatusfilter?.includes("No transactions")) {
+  164 |     console.log("No transactions available for this status filter.");
+  165 |   }   
+  166 |   else {
+  167 |     console.log("Status filter content displayed successfully.");
+  168 |   } 
+  169 |  
+  170 | });
+  171 | 
+  172 | 
+  173 | When('user selects every gateway filter option {string}', async ({}, gatewayfilter) => {
+```

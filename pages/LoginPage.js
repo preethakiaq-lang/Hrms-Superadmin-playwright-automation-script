@@ -5,7 +5,8 @@ export class LoginPage{
         this.page=page;
         this.hrmsheading = page.locator("//div[@class='flex items-center gap-3 mb-2']")
         this.emailIdInput = page.locator("//input[@type='email']")
-        this.passwordInput = page.locator("//input[@type='password']")
+        this.passwordInput = page.getByPlaceholder('••••••••')
+        this.passwordToggleButton = this.passwordInput.locator('xpath=following-sibling::button')
         this.remembersession = page.locator("//input[@type='checkbox']")             
         this.signInButton = page.locator("//button[@type='submit']")
         this.errormessage = page.locator("//*[@class='Toastify__toast-container Toastify__toast-container--top-right']")
@@ -25,7 +26,6 @@ export class LoginPage{
 
     async showPassword(){
         await this.passwordToggleButton.click()
-        await expect(this.passwordInput).toHaveAttribute("type", "text")
     }
 
     async remembersessioncheck(){

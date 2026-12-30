@@ -1,0 +1,5 @@
+Subscription Page Content:  Subscription & Plan Management
+No Subscription Plans ConfiguredCreate subscription tiers to enable tenant onboarding with feature gating.Create First Plan
+No Subscription Plans ConfiguredCreate subscription tiers to enable tenant onboarding with feature gating.Create First Plan
+Subscription Creation Page Content: Create Subscription Plan
+Success Message: Subscription plan created successfully

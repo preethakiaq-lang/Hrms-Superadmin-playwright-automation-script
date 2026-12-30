@@ -15,7 +15,8 @@ When('user navigates to Analytics and Reports page', async ({}) => {
   
 });
 
-Then('user should see Platform Analytics and Operational Reports heading', async ({}) => {
+Then('user should see Platform Analytics and Operational Reports heading', async ({page}) => {
+  expect(analyticspage.page).toHaveURL(/analytics_reports/)
  await expect(analyticspage.analyticspageheader).toBeVisible();
  const pageContent = await analyticspage.analyticspageheader.textContent();
   console.log("Analytics and Reports Page Heading:", pageContent);

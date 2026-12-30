@@ -1,0 +1,5 @@
+Tenant management page heading is:Tenant & Organization Management
+summaycards of tenant management:async textContent(options) {
+        return await this._frame.textContent(this._selector, { strict: true, ...options });
+      }
+Tenant management table columns are:OrganizationTenant CodeDomainDatabase StrategyPlan & LicensesStatusCreated DateActionsTTest Tenanttest@example.comTT002testtenant.hrms.comShared DBProfessional10 seatsActive12/23/2026Zzczvczxvpreetha.kiaq@gmail.comXVCXVvxvx.hrms.comDedicated DBProfessional50 seatsSuspended12/23/2026Ccompanyoffice@gmail.com12345hr.hrms.comShared DBBusiness50 seatsSuspended12/22/2026TTest 1test@gmail.comTEST10002testtech2.hrms.comShared DBProfessional50 seatsActive12/17/2026TTest Techsivashankarrajendran13@gmail.comTESTTECH0001testtech.hrms.comShared DBProfessional50 seatsActive12/17/2026

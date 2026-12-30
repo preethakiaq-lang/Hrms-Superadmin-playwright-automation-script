@@ -8,8 +8,8 @@ test.describe('HRMS super Admin panel Notification module', () => {
     await When('user navigates to Analytics and Reports page'); 
   });
   
-  test('Verify Platform Analytics page heading', async ({ When, Then }) => { 
-    await Then('user should see Platform Analytics and Operational Reports heading'); 
+  test('Verify Platform Analytics page heading', async ({ When, Then, page }) => { 
+    await Then('user should see Platform Analytics and Operational Reports heading', null, { page }); 
     await When('user verifies the summary cards  of analytics and reports page content'); 
   });
 

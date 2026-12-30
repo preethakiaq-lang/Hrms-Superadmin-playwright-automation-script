@@ -1,0 +1,5 @@
+Subscription Page Content:  Subscription & Plan Management
+PLAN-007PLAN-007Core HR plan$0.00/ USD monthFeatures & LimitsDefault standard accessVersion 1Active
+PLAN-007PLAN-007Core HR plan$0.00/ USD monthFeatures & LimitsDefault standard accessVersion 1Active
+Subscription Creation Page Content: Create Subscription Plan
+Validation Message: Please fill out this field.

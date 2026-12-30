@@ -133,3 +133,6 @@ Scenario Outline: Verify Payment Branding configuration
       | primaryColor | secondaryColor | accentColor | logoURL                         | faviconURL                         | bannerURL                              |
       |#2563EB      |#10B981        |#F59E0B     | https://cdn.hrmstech.com/logo.png | https://cdn.hrmstech.com/favicon.ico | https://cdn.hrmstech.com/login.banner.jpg |
      
+Scenario:verify logout form superadmin functionality
+Given user clicks signout from platform
+When user validates superadmin logout successfully
