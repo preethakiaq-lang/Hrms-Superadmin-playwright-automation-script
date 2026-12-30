@@ -230,15 +230,15 @@ Then('user validates the tenant details in the edit page with details', async ({
 });
 
 When('user clicks activate and suspended button', async ({}) => {
- // await tenantmanagementpage.verifyactivatebutton()
+  await tenantmanagementpage.verifyactivatebutton()
 });
 
 When('use clicks delete trash button symbol and clicks ok', async ({}) => {
- //await tenantmanagementpage.verifydeleteiconbutton()
- //await dialog.dismiss();
+ await tenantmanagementpage.verifydeleteiconbutton()
+await dialog.dismiss();
 });
 Then('user validates the delete tenant managemnt is permanently deleted fom list', async ({}) => {
-//const deletesuccess =await tenantmanagementpage.deletesucess().allTextContents()
-//await expect(deletesuccess).toBeVisible();
-//console.log("delete successfully:"+deletesuccess)
+const deletesuccess =await tenantmanagementpage.deletesucess().allTextContents()
+await expect(deletesuccess).toBeVisible();
+console.log("delete successfully:"+deletesuccess)
 });
