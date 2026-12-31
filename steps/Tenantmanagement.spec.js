@@ -6,9 +6,11 @@ const { Given, When, Then, Before } = createBdd();
 
 /** @type {Tenantmanagementpage} */
 let tenantmanagementpage;
+let tenantWizardDetails;
 
 Before(async ({ page }) => {
  tenantmanagementpage = new Tenantmanagementpage(page);
+ tenantWizardDetails = undefined;
 });
 
 Given('user navigates to Tenant management page', async ({}) => {
@@ -235,10 +237,117 @@ When('user clicks activate and suspended button', async ({}) => {
 
 When('use clicks delete trash button symbol and clicks ok', async ({}) => {
  await tenantmanagementpage.verifydeleteiconbutton()
+<<<<<<< HEAD
 await dialog.dismiss();
+=======
+ await dialog.dismiss();
+>>>>>>> 1547b4c (Added playwright automation scripts)
 });
 Then('user validates the delete tenant managemnt is permanently deleted fom list', async ({}) => {
 const deletesuccess =await tenantmanagementpage.deletesucess().allTextContents()
 await expect(deletesuccess).toBeVisible();
 console.log("delete successfully:"+deletesuccess)
+<<<<<<< HEAD
+=======
+});
+
+When('user fills the tenant wizard up to step {string} with the details', async ({}, laststep, dataTable) => {
+  const lastStep = Number(laststep);
+  const details = dataTable.rowsHash();
+
+  if (!Number.isInteger(lastStep) || lastStep < 1 || lastStep > 5) {
+    throw new Error(`Unsupported tenant wizard step: ${laststep}`);
+  }
+
+  if (lastStep === 5 && details.tenantname && details.tenantcode && details.officialmail) {
+    const uniqueSuffix = Date.now().toString(36).toUpperCase();
+    details.tenantname = `${details.tenantname} ${uniqueSuffix}`;
+    details.tenantcode = `TT${uniqueSuffix}`;
+    details.domainname = `testtenant-${uniqueSuffix}.com`;
+    details.officialmail = `officialmail-${uniqueSuffix}@example.com`;
+  }
+
+  tenantWizardDetails = details;
+
+  const hasValue = (value) => value !== undefined && value.trim() !== '';
+  const isPlaceholder = (value) => value.startsWith('REPLACE_');
+
+  await tenantmanagementpage.enterTenantname(details.tenantname ?? '');
+  await tenantmanagementpage.enterTenantcode(details.tenantcode ?? '');
+  await tenantmanagementpage.enterTenantdomain(details.domainname ?? '');
+  if (hasValue(details.industrytype)) {
+    await tenantmanagementpage.selectIndustrytype(details.industrytype);
+  }
+  if (hasValue(details.countrytype)) {
+    await tenantmanagementpage.selectCountrytype(details.countrytype);
+  }
+  await tenantmanagementpage.clickNextstepbutton();
+  if (lastStep === 1) return;
+
+  await tenantmanagementpage.enterOfficialmail(details.officialmail ?? '');
+  if (hasValue(details.officialphone)) {
+    await tenantmanagementpage.enterOfficialphone(details.officialphone);
+  }
+  if (hasValue(details.currencytype)) {
+    await tenantmanagementpage.selectCurrencytype(details.currencytype);
+  }
+  if (hasValue(details.timezone)) {
+    await tenantmanagementpage.selectTimezone(details.timezone);
+  }
+  await tenantmanagementpage.clickNextstepbutton();
+  if (lastStep === 2) return;
+
+  await tenantmanagementpage.entertenantpassword(details.adminpassword ?? '');
+  await tenantmanagementpage.clickNextstepbutton();
+  if (lastStep === 3) return;
+
+  if (hasValue(details.databasetype) && !isPlaceholder(details.databasetype)) {
+    await tenantmanagementpage.page.getByText(details.databasetype, { exact: true }).click();
+  }
+  if (hasValue(details.subscription) && !isPlaceholder(details.subscription)) {
+    await tenantmanagementpage.selectSubscriptionplan(details.subscription);
+  }
+  if (hasValue(details.billingcycle) && !isPlaceholder(details.billingcycle)) {
+    await tenantmanagementpage.selectBillingcycle(details.billingcycle);
+  }
+  if (hasValue(details.licences)) {
+    await tenantmanagementpage.enterEmployeelicense(details.licences);
+  }
+
+  if (lastStep === 5) {
+    await tenantmanagementpage.clickNextstepbutton();
+  }
+  if (hasValue(details.module) && !isPlaceholder(details.module)) {
+    await tenantmanagementpage.page.getByRole('button', { name: details.module, exact: true }).click();
+  }
+
+  if (lastStep === 5) {
+    await tenantmanagementpage.clickProvisiontenantbutton();
+  }
+});
+
+Then('user validates step {string} result is {string}', async ({}, laststep, result) => {
+  const step = Number(laststep);
+
+  if (result.trim().toLowerCase() === 'failure') {
+    if (step === 3) {
+      await expect(tenantmanagementpage.passworderror).toBeVisible();
+    } else if (step === 2) {
+      const emailIsInvalid = await tenantmanagementpage.officialmail.evaluate((input) => !input.checkValidity());
+      expect(emailIsInvalid).toBe(true);
+    } else {
+      await expect(tenantmanagementpage.errormessage).toBeVisible();
+    }
+    return;
+  }
+
+  if (result.trim().toLowerCase() !== 'success') {
+    throw new Error(`Unsupported tenant wizard result: ${result}`);
+  }
+  if (step !== 5 || !tenantWizardDetails?.tenantcode) {
+    throw new Error(`Success validation requires a completed step 5 and tenant code (step: ${laststep})`);
+  }
+
+ 
+>>>>>>> 1547b4c (Added playwright automation scripts)
 });

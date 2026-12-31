@@ -35,46 +35,38 @@ Background:
     |Test Tenant|TT003|testtenant.com|Healthcare & Pharma|India|success|
     
 
-    Scenario Outline: Verify Tenant management  second nextstep content
+
+
+Scenario Outline: Add new tenant in tenantmanagment
     When user clicks on Create new tenant button
-    Then user enters the officialmail "<officialmail>" 
-    When user enters the officialphone "<officialphone>"
-    Then user selecyts the currencytype "<currencytype>"
-    Then user selects the timezone "<timezone>"
-    When user selects the next step button and validates the second step content "<secondstepcontent>"
+    And user fills the tenant wizard up to step "<laststep>" with the details
+      | tenantname    | <tenantname>    |
+      | tenantcode    | <tenantcode>    |
+      | domainname    | <domainname>    |
+      | industrytype  | <industrytype>  |
+      | countrytype   | <countrytype>   |
+      | officialmail  | <officialmail>  |
+      | officialphone | <officialphone> |
+      | currencytype  | <currencytype>  |
+      | timezone      | <timezone>      |
+      | adminpassword | <adminpassword> |
+      | databasetype  | REPLACE_DB_TYPE       |
+      | subscription  | Professional ($49/seat) |
+      | billingcycle  | Monthly               |
+      | licences      | 50                    |
+      | module        | Recruitment           |
+    #Then user validates step "<laststep>" result is "<result>"
 
     Examples:
-    |officialmail|officialphone|currencytype|timezone|secondstepcontent|
-    |       |  1234567890  |   USD ($)  |    UTC (Coordinated Universal Time)       |failure| 
-    |          |  1234567890  | USD ($)  | Asia/Kolkata (IST +5:30)        |failure|
-    |officialmail1@gmail.com|1234567890|EUR (€) |America/Los_Angeles (PST -8:00)|success|
+        | laststep | tenantname  | tenantcode | domainname | industrytype          | countrytype   | officialmail            | officialphone | currencytype | timezone                         | adminpassword | result  |
+       | 1        |             | csdvds     | domain     | Technology & Software | United States |                         |               |              |                                  |               | failure |
+       | 2        | Test Tenant | TT003      | testtenant | Healthcare & Pharma   | India         |                         | 1234567890    | USD ($)      | UTC (Coordinated Universal Time) |               | failure |
+       | 3        | Test Tenant | TT003      | testtenant | Healthcare & Pharma   | India         | officialmail1@gmail.com | 1234567890    | EUR (€)      | America/Los_Angeles (PST -8:00)  |               | failure |
+       | 5        | Test Tenant | TT003      | testtenant | Healthcare & Pharma   | India         | officialmail1@gmail.com | 1234567890    | EUR (€)      | America/Los_Angeles (PST -8:00)  | Admin@123!    | success |
 
-
-    Scenario Outline: Verify Tenant management  third nextstep content
-    When user clicks on Create new tenant button
-    When user  checks mailid field is  disabled
-    Then user enters the adminpassword "<adminpassword>"
-    When user selects  the next step button and validates the third step content "<thirdstepcontent>"
-
-    Examples:
-    |adminpassword|thirdstepcontent|
-    |           |failure|
-    |Admin@123!|success|
-
-
-Scenario Outline: Verify Tenant management  fourth nextstep content
-    When user clicks on Create new tenant button
-    When user selects the database type in subscription plan
-    Then user selects the subscriptiondb  in subscription plan
-    When user selects the billing cycle  in subscription plan
-    When user enters the employeelicense number in subscription plan
-    When user selects the modules and features in subsciption plan
-    Then user clicks the povision tenant button and validates tenant created successfully
-
-Scenario Outline: Verify Tenant management  list details
+      Scenario Outline: Verify Tenant management  list details
     When user clicks clicks edit icon eye symbol in the tenant management table
     Then user validates the tenant details in the edit page with details
     When user clicks activate and suspended button 
     When use clicks delete trash button symbol and clicks ok
     Then user validates the delete tenant managemnt is permanently deleted fom list
-

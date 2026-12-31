@@ -1,0 +1,1 @@
+{"attachments":[],"errors":[{"message":"BeforeEach Hooks failed: Fixture \"$bddConfig\" timeout of 60000ms exceeded during setup.","trace":"Fixture \"$bddConfig\" timeout of 60000ms exceeded during setup.","status":"broken","timestamp":1798700016229}]}

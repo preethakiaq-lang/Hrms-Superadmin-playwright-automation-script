@@ -1,0 +1,2 @@
+Tenant management page heading is:Tenant & Organization Management
+Database StrategyDedicated DatabaseDatabase Nametenant_sivatech0001Subscription PlanEnterpriseAllocated Licenses100 seatsCompany Emailsiva@gmail.comPhone Number9876543310
